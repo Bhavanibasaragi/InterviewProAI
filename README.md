@@ -1,44 +1,59 @@
-# InterviewPro AI 🚀
+# 🚀 InterviewPro AI
 
 InterviewPro AI is a production-ready, AI-powered mock interview platform designed to help developers and professionals master their interview skills. It features real-time voice analysis, personalized feedback from Google Gemini, and a comprehensive performance dashboard.
 
+---
+
 ## ✨ Features
 
-🎯 10+ Career Roles
-Frontend, Backend, DSA, System Design, ML, DevOps, Cybersecurity, HR
-🎙️ Voice-Enabled Interviews
-Speech-to-Text (user answers)
-Text-to-Speech (AI questions)
-🧠 AI Evaluation System
-Generates questions and provides feedback (with fallback support if API unavailable)
-📊 Performance Dashboard
-Score tracking
-XP & leveling system
-Interactive charts (Chart.js)
-📄 Resume-Based Questions
-Upload PDF → get personalized questions
-🤖 AI Career Coach
-Chat assistant for career advice and improvement strategies
-📱 Progressive Web App (PWA)
-Installable and supports offline usage
+- 🎯 **10+ Career Roles**  
+  Frontend, Backend, DSA, System Design, ML, DevOps, Cybersecurity, HR  
 
+- 🎙️ **Voice-Enabled Interviews**  
+  - Speech-to-Text (user answers)  
+  - Text-to-Speech (AI questions)  
 
+- 🧠 **AI Evaluation System**  
+  Generates questions and provides feedback (with fallback support if API unavailable)  
+
+- 📊 **Performance Dashboard**  
+  - Score tracking  
+  - XP & leveling system  
+  - Interactive charts (Chart.js)  
+
+- 📄 **Resume-Based Questions**  
+  Upload PDF → get personalized questions  
+
+- 🤖 **AI Career Coach**  
+  Chat assistant for career advice and improvement strategies  
+
+- 📱 **Progressive Web App (PWA)**  
+  Installable and supports offline usage  
+
+---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: HTML5
-Tailwind CSS (CDN),Vanilla JavaScript ,Chart.js,Web Speech API.
-- **Backend**: Python Flask, `google-generativeai` (Gemini API).
-- **Database/Auth**: Firebase Authentication & Firestore.
+- **Frontend:**  
+  HTML5, Tailwind CSS (CDN), Vanilla JavaScript, Chart.js, Web Speech API  
+
+- **Backend:**  
+  Python Flask, `google-generativeai` (Gemini API)  
+
+- **Database & Auth:**  
+  Firebase Authentication & Firestore  
+
+---
 
 ## 🚀 Setup Instructions
 
-### 1. Backend Setup
-1. Navigate to the `backend/` directory.
+### 🔹 1. Backend Setup
+
+1. Navigate to the `backend/` directory  
 2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+```bash
+pip install -r requirements.txt
 3. Create a `.env` file in the `backend/` folder:
    ```env
    GEMINI_API_KEY=your_google_ai_key_here
@@ -79,10 +94,10 @@ InterviewProAI/
 ```
 
 ⚡ Key Highlights
--**Real-time voice-based interview simulation
--**AI + fallback hybrid system (works even without API)
--**Firebase-powered authentication and analytics
--**Modular frontend architecture
+- **Real-time voice-based interview simulation
+- **AI + fallback hybrid system (works even without API)
+- **Firebase-powered authentication and analytics
+- **Modular frontend architecture
 
 
 ## 🔐 Security & Optimization

@@ -94,10 +94,10 @@ InterviewProAI/
 ```
 
 ⚡ Key Highlights
-- **Real-time voice-based interview simulation
-- **AI + fallback hybrid system (works even without API)
-- **Firebase-powered authentication and analytics
-- **Modular frontend architecture
+- Real-time voice-based interview simulation
+- AI + fallback hybrid system (works even without API)
+- Firebase-powered authentication and analytics
+- Modular frontend architecture
 
 
 ## 🔐 Security & Optimization

@@ -1,0 +1,15 @@
+# Ignore environment variables
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Node modules (if any later)
+node_modules/
+
+# OS files
+.DS_Store
+
+# Logs
+*.log

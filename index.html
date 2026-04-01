@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPro AI | Master Your Next Interview</title>
+    <meta name="description"
+        content="AI-powered mock interview platform with voice-enabled practice sessions and real-time feedback.">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#ec4899',
+                        accent: '#8b5cf6',
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                        'glass-dark': 'rgba(0, 0, 0, 0.2)'
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body
+    class="font-['Inter'] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+    <div id="loader" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+        <div class="bg-white p-5 rounded-lg shadow-lg">
+            <p class="text-lg font-semibold">Loading...</p>
+        </div>
+
+        <!-- Navigation Overlay (for mobile) -->
+        <div id="nav-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity"></div>
+        <div id="loader" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div class="bg-white p-4 rounded-lg shadow">
+                <p>Loading...</p>
+
+            </div>
+        </div>
+    </div>
+    <!-- Navigation Bar -->
+    <nav
+        class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span
+                    class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">InterviewPro
+                    AI</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#dashboard"
+                    class="nav-link text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">Dashboard</a>
+                <a href="#interview"
+                    class="nav-link text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">Practice</a>
+                <a href="#history"
+                    class="nav-link text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">History</a>
+                <a href="#coach"
+                    class="nav-link text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">Career
+                    Coach</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle"
+                    class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:ring-2 ring-primary transition-all">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+
+                <div id="auth-section">
+                    <!-- Dynamic Auth Buttons -->
+                    <button id="btn-login-trigger"
+                        class="px-6 py-2 bg-primary text-white rounded-full font-semibold hover:bg-opacity-90 shadow-lg shadow-primary/25 transition-all">Get
+                        Started</button>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="flex-grow max-w-7xl mx-auto w-full px-4 py-8 relative">
+        <!-- Landing Hero (Initial State) -->
+        <section id="view-landing" class="view space-y-16 py-12">
+            <div class="text-center space-y-6" data-aos="fade-up">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">
+                    Land Your Dream Job with <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary">AI
+                        Mock Interviews</span>
+                </h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    The industry's first free, open-source, AI-powered interview platform with real-time voice analysis
+                    and career coaching.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                    <button
+                        class="btn-start px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg hover:scale-105 shadow-xl shadow-primary/30 transition-all flex items-center gap-2">
+                        Start Mock Interview <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button
+                        class="px-8 py-4 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold text-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+                        View Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="200">
+                <div
+                    class="p-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                    <div
+                        class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Voice-First Experience</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Speak your answers naturally using our advanced
+                        voice-to-text engine with real-time transcription.</p>
+                </div>
+                <div
+                    class="p-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                    <div
+                        class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary text-2xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Deep Feedback</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Get 10+ actionable metrics on communication, technical
+                        accuracy, and industry readiness.</p>
+                </div>
+                <div
+                    class="p-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                    <div
+                        class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center text-accent text-2xl">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Gemini AI Engine</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Powered by Google Gemini 1.5 Flash for human-like
+                        questioning and expert-level evaluation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loader Component -->
+        <div id="loader"
+            class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-white/20 dark:bg-black/20 backdrop-blur-sm">
+            <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <p class="text-slate-500 font-medium">Made with <i class="fas fa-heart text-red-500"></i> for the Developer
+                Community</p>
+            <div class="flex justify-center space-x-6 text-xl text-slate-400">
+                <a href="#" class="hover:text-primary"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-primary"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-primary"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="text-slate-400 text-sm">© 2026 InterviewPro AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal (Hidden by default) -->
+    <div id="auth-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-closer"></div>
+        <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-10 shadow-2xl space-y-6 transform transition-all scale-95 opacity-0 duration-300"
+            id="auth-modal-content">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-bold">Welcome Back</h2>
+                <p class="text-slate-500">Practice like a Pro, Land the Job.</p>
+            </div>
+
+            <div class="space-y-4">
+                <button id="btn-google-login"
+                    class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="24" height="24"
+                        alt="Google">
+                    Continue with Google
+                </button>
+                <div class="relative py-2 flex items-center">
+                    <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                    <span class="px-4 text-slate-400 text-sm">OR</span>
+                    <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                </div>
+                <input type="email" id="auth-email" placeholder="Email Address"
+                    class="w-full py-3 px-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary outline-none">
+                <input type="password" id="auth-password" placeholder="Password"
+                    class="w-full py-3 px-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary outline-none">
+                <button id="btn-auth-submit"
+                    class="w-full py-4 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all">Sign
+                    In / Register</button>
+            </div>
+
+            <button class="modal-closer absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Libraries CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Firebase SDK (modular) -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/db.js"></script>
+    <script type="module" src="js/voice.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+
+</html>

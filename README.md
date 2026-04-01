@@ -4,17 +4,30 @@ InterviewPro AI is a production-ready, AI-powered mock interview platform design
 
 ## ✨ Features
 
-- **🎯 10+ Career Roles**: From Frontend to DevOps and Cybersecurity.
-- **🎙️ Voice-Enabled**: Practice with real-time Speech-to-Text and Text-to-Speech.
-- **🧠 AI Evaluation**: Powered by Gemini 1.5 Flash for deep, human-like feedback.
-- **📊 Analytics Dashboard**: Track your progress with interactive charts and XP leveling.
-- **📄 Resume Parser**: Upload your PDF resume to generate tailored, experience-based questions.
-- **🤖 AI Career Coach**: A dedicated chat assistant for career growth strategies.
-- **📱 PWA Support**: Install it on your device and practice offline.
+🎯 10+ Career Roles
+Frontend, Backend, DSA, System Design, ML, DevOps, Cybersecurity, HR
+🎙️ Voice-Enabled Interviews
+Speech-to-Text (user answers)
+Text-to-Speech (AI questions)
+🧠 AI Evaluation System
+Generates questions and provides feedback (with fallback support if API unavailable)
+📊 Performance Dashboard
+Score tracking
+XP & leveling system
+Interactive charts (Chart.js)
+📄 Resume-Based Questions
+Upload PDF → get personalized questions
+🤖 AI Career Coach
+Chat assistant for career advice and improvement strategies
+📱 Progressive Web App (PWA)
+Installable and supports offline usage
+
+
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: HTML5, Vanilla JavaScript, Tailwind CSS (CDN), Chart.js, AOS, jsPDF.
+- **Frontend**: HTML5
+Tailwind CSS (CDN),Vanilla JavaScript ,Chart.js,Web Speech API.
 - **Backend**: Python Flask, `google-generativeai` (Gemini API).
 - **Database/Auth**: Firebase Authentication & Firestore.
 
@@ -64,6 +77,13 @@ InterviewProAI/
 ├── manifest.json           # PWA Manifest
 └── sw.js                   # Service Worker
 ```
+
+⚡ Key Highlights
+-**Real-time voice-based interview simulation
+-**AI + fallback hybrid system (works even without API)
+-**Firebase-powered authentication and analytics
+-**Modular frontend architecture
+
 
 ## 🔐 Security & Optimization
 - **Data Isolation**: Firebase rules ensure users only access their own session data.
